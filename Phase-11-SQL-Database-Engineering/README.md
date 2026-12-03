@@ -25,31 +25,31 @@ Build practical SQL and database-engineering skills for Java backend development
 | 7 | [CRUD Operations](./07-CRUD-Operations/README.md) | Complete |
 | 8 | [DDL](./08-DDL/README.md) | Complete |
 | 9 | [DML](./09-DML/README.md) | In Progress |
-| 10 | DQL | Not Started |
-| 11 | Joins | Not Started |
-| 12 | Inner Join | Not Started |
-| 13 | Left Join | Not Started |
-| 14 | Right Join | Not Started |
-| 15 | Self Join | Not Started |
-| 16 | Subqueries | Not Started |
-| 17 | CTEs | Not Started |
-| 18 | Views | Not Started |
-| 19 | Aggregate Functions | Not Started |
-| 20 | GROUP BY | Not Started |
-| 21 | HAVING | Not Started |
-| 22 | Window Functions | Not Started |
-| 23 | Transactions | Not Started |
-| 24 | Normalization | Not Started |
-| 25 | Denormalization | Not Started |
-| 26 | Indexes | Not Started |
-| 27 | Composite Indexes | Not Started |
-| 28 | Query Execution Plans | Not Started |
-| 29 | Query Optimization | Not Started |
-| 30 | ACID | Not Started |
-| 31 | Isolation Levels | Not Started |
-| 32 | Deadlocks | Not Started |
-| 33 | Locks | Not Started |
-| 34 | Optimistic vs Pessimistic Locking | Not Started |
+| 10 | [DQL](./10-DQL/README.md) | Not Started |
+| 11 | [Joins](./11-Joins/README.md) | Not Started |
+| 12 | [Inner Join](./12-Inner-Join/README.md) | Not Started |
+| 13 | [Left Join](./13-Left-Join/README.md) | Not Started |
+| 14 | [Right Join](./14-Right-Join/README.md) | Not Started |
+| 15 | [Self Join](./15-Self-Join/README.md) | Not Started |
+| 16 | [Subqueries](./16-Subqueries/README.md) | Not Started |
+| 17 | [CTEs](./17-CTEs/README.md) | Not Started |
+| 18 | [Views](./18-Views/README.md) | Not Started |
+| 19 | [Aggregate Functions](./19-Aggregate-Functions/README.md) | Not Started |
+| 20 | [GROUP BY](./20-GROUP-BY/README.md) | Not Started |
+| 21 | [HAVING](./21-HAVING/README.md) | Not Started |
+| 22 | [Window Functions](./22-Window-Functions/README.md) | Not Started |
+| 23 | [Transactions](./23-Transactions/README.md) | Not Started |
+| 24 | [Normalization](./24-Normalization/README.md) | Not Started |
+| 25 | [Denormalization](./25-Denormalization/README.md) | Not Started |
+| 26 | [Indexes](./26-Indexes/README.md) | Not Started |
+| 27 | [Composite Indexes](./27-Composite-Indexes/README.md) | Not Started |
+| 28 | [Query Execution Plans](./28-Query-Execution-Plans/README.md) | Not Started |
+| 29 | [Query Optimization](./29-Query-Optimization/README.md) | Not Started |
+| 30 | [ACID](./30-ACID/README.md) | Not Started |
+| 31 | [Isolation Levels](./31-Isolation-Levels/README.md) | Not Started |
+| 32 | [Deadlocks](./32-Deadlocks/README.md) | Not Started |
+| 33 | [Locks](./33-Locks/README.md) | Not Started |
+| 34 | [Optimistic vs Pessimistic Locking](./34-Optimistic-vs-Pessimistic-Locking/README.md) | Not Started |
 
 ## SQL — Module 12
 
