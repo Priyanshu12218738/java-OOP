@@ -11,8 +11,9 @@ Build practical SQL and database-engineering skills for Java backend development
 - SQL fundamentals: 23 topics
 - Database Engineering: 11 topics
 - Total core topics: 34
-- Detailed source material currently reaches Lesson 9 (DML); its final check is still pending.
-- Lessons 10–34 are syllabus items from the PDF and have not yet been studied in the supplied learning record.
+- Lessons 1–9 now contain the full teaching material, SQL examples, practice questions, submitted-answer evaluations and progress captured in the PDF.
+- The PDF provides only the topic names for Lessons 10–34; their individual pages record those syllabus topics without inventing explanations that are not in the source.
+- Lesson 9 (DML) is still in progress because its final check is unanswered.
 
 | Lesson | Topic | Status |
 |---:|---|---|
