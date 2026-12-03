@@ -1,6 +1,6 @@
 # Java OOP — Learning Journey
 
-A structured record of my Java Object-Oriented Programming journey.
+A structured record of my Java and backend development learning journey.
 
 ## Learning Structure
 
@@ -17,6 +17,7 @@ Mini Project (Module)
 |---|---|---|
 | Phase 08 — Real-World OOP Design | 🔄 In Progress | 17 lesson entries (Lessons 1–16; duplicate Lesson 4 retained) |
 | Phase 10 — Java LLD & Design Patterns | 🔄 In Progress | 47 lessons/projects; first 2 sections marked complete |
+| [Phase 11 — SQL & Database Engineering](Phase-11-SQL-Database-Engineering/README.md) | 🔄 In Progress | 34 topics; Lessons 1–8 complete, Lesson 9 (DML) in progress; PostgreSQL primary |
 | [Mini Projects](Mini-Project/README.md) | 🔄 In Progress | Employee Management System: Phases 1–6 complete; Phase 7 in progress |
 
 > Completion is based on evidence in learning conversations. Concept checks, code reviews, integration output, and complete runtime tests are tracked separately.
@@ -32,4 +33,4 @@ Mini Project (Module)
 
 ## Goal
 
-Build strong Java OOP fundamentals through concepts, coding practice, problem solving, debugging, and practical mini-projects.
+Build strong Java and backend development skills through concepts, coding practice, problem solving, debugging, SQL exercises, and practical projects.
