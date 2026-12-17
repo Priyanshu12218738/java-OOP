@@ -6,18 +6,51 @@
 ## Objective
 Prevent more than one attendance record for the same employee on the same date.
 
-## Validation Rule
-A duplicate exists only when both conditions match:
-1. The existing record has the same employee ID.
-2. The existing record has the same date.
+## Business Rule
+A duplicate exists only when both are true:
+1. Existing record employee ID equals the incoming record employee ID.
+2. Existing record date equals the incoming record date.
 
-Use `&&` because both values must match. Compare LocalDate values with `.equals()`.
+Example: Employee 101 marked PRESENT and then ABSENT on 2026-11-20 is a duplicate and must be rejected.
 
-## Implementation Outline
-Before adding a record, iterate through the existing list. If a record has the same employee ID and date, reject the new record with `IllegalArgumentException`. Otherwise, add it.
+## Correct Implementation
+```java
+public void markAttendance(Attendance attendance) {
+    if (attendance == null) {
+        throw new IllegalArgumentException(
+            "Attendance cannot be null"
+        );
+    }
 
-## Review
-The duplicate-detection logic and the use of both conditions were passed with **10/10**.
+    for (Attendance record : records) {
+        if (record.getEmployeeId() == attendance.getEmployeeId()
+                && record.getDate().equals(attendance.getDate())) {
+            throw new IllegalArgumentException(
+                "Attendance already marked for this date!"
+            );
+        }
+    }
+
+    records.add(attendance);
+}
+```
+
+## Why These Operators?
+
+| Expression | Purpose |
+|---|---|
+| `==` | Compares primitive int employee IDs. |
+| `.equals()` | Compares LocalDate values. |
+| `&&` | Both employee ID and date must match. |
+| `throw` | Rejects the invalid duplicate operation. |
+
+The learner selected `&&` and the answer was accepted with **10/10**.
+
+## Test Cases
+- Same employee + same date → reject.
+- Same employee + different date → allow.
+- Different employee + same date → allow.
+- Null Attendance input → reject.
 
 ## Learning Outcome
-The uniqueness rule is based on the employee-and-date pair, not employee ID alone.
+The unique attendance key for this in-memory design is the pair (employeeId, date), not employeeId alone.
