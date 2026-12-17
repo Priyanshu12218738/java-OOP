@@ -1,24 +1,77 @@
 # Lesson 2 — Payroll Model
 
 **Phase:** 7 — Payroll Management  
-**Status:** 🟡 Reviewed; validation corrections noted
+**Status:** 🟡 Reviewed — 9/10; corrections recorded
 
 ## Objective
-Represent a generated payroll record independently from the Employee object.
+Represent one generated payroll record independently from the Employee object.
 
 ## Model Fields
-- `employeeId`
-- `salary`
-- `payrollDate` using `java.time.LocalDate`
+```java
+private int employeeId;
+private double salary;
+private LocalDate payrollDate;
+```
 
-## Validation Corrections
-- Employee ID must be greater than zero; reject values `<= 0`.
-- Salary must not be negative.
-- Payroll date must not be null.
-- Use the correct `LocalDate` type and import `java.time.LocalDate`.
+The learner selected these three fields rather than storing only salary or the complete Employee object. They are sufficient to identify the employee, amount processed, and date of payroll generation.
 
-## Design Note
-The record stores the employee ID rather than holding the whole Employee object, keeping the payroll record focused on the generated payroll data.
+## Constructor Requirements
+- Accept employeeId, salary, and payrollDate.
+- employeeId must be positive.
+- salary cannot be negative.
+- payrollDate cannot be null.
+- Throw IllegalArgumentException when invalid input is supplied.
+- Provide getters for all three fields.
+- Import `java.time.LocalDate`.
 
-## Evidence
-The model was reviewed and scored **9/10**. The listed validation and naming corrections remain follow-up items.
+## Corrected Implementation
+```java
+import java.time.LocalDate;
+
+public class Payroll {
+    private int employeeId;
+    private double salary;
+    private LocalDate payrollDate;
+
+    public Payroll(int employeeId, double salary,
+                   LocalDate payrollDate) {
+        if (employeeId <= 0 || salary < 0 || payrollDate == null) {
+            throw new IllegalArgumentException("Invalid input field");
+        }
+
+        this.employeeId = employeeId;
+        this.salary = salary;
+        this.payrollDate = payrollDate;
+    }
+
+    public int getEmployeeId() {
+        return employeeId;
+    }
+
+    public double getSalary() {
+        return salary;
+    }
+
+    public LocalDate getPayrollDate() {
+        return payrollDate;
+    }
+}
+```
+
+## Learner Code Review
+
+The submitted constructor and encapsulation were mostly correct. Review score: **9/10**.
+
+Corrections:
+1. `employeeId < 0` was insufficient because zero is not positive. Use `employeeId <= 0`.
+2. Getter return type typo `LoaclDate` must be `LocalDate`.
+3. Add `import java.time.LocalDate;`.
+
+## Encapsulation
+Fields are private and getters are public:
+- Internal data is protected.
+- External classes can read values through getters.
+- Direct field modification is not exposed.
+
+## Learning Outcome
+A Payroll object is a focused record containing employee ID, salary, and payroll date, with validation at construction time.
