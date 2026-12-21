@@ -1,7 +1,7 @@
 # Phase 11 — SQL & Database Engineering
 
 ## Goal
-Build practical SQL and database-engineering skills for Java backend development. This phase follows the supplied **PHASE 5 — SQL & Database Engineering** PDF (updated 50-page version), preserving its teaching examples, submitted answers, corrections, and skipped exercises.
+Build practical SQL and database-engineering skills for Java backend development. This phase follows the supplied **PHASE 5 — SQL & Database Engineering** PDFs, preserving their examples, submitted answers, corrections, and unanswered exercises.
 
 **Primary database:** PostgreSQL  
 **Also understand:** MySQL, database migrations, Flyway and Liquibase.
@@ -9,13 +9,12 @@ Build practical SQL and database-engineering skills for Java backend development
 ## Progress Snapshot
 
 - Core roadmap: 34 topics (23 SQL + 11 Database Engineering).
-- The updated PDF now contains detailed teaching through Lesson 22 (1NF introduction), including the previously missing lessons 10–22.
-- Lessons 1–10: completed.
-- JOIN concepts: INNER, LEFT, RIGHT, FULL OUTER and SELF JOIN documented; row-count correction retained.
-- CTE: 4/4; Views: concepts and CREATE VIEW covered.
-- Several later topics were taught but their practice questions were skipped; these are not falsely marked practice-complete.
-- Database Engineering begins with Normalization. 1NF practice is still unanswered.
-- Lessons 25–34 remain syllabus-only in the uploaded source.
+- The original PDF covered the SQL lessons through Transactions and introduced Normalization/1NF.
+- The newer 41-page continuation expands Database Engineering through Optimistic vs Pessimistic Locking.
+- Normalization: 1NF, 2NF, 3NF and BCNF concepts and source practice answers are documented.
+- Denormalization, Indexes, Composite Indexes, Query Execution Plans, Query Optimization, ACID, Isolation Levels, Deadlocks and Locks: concepts and source answers documented.
+- Optimistic vs Pessimistic Locking: concepts documented; its five practice questions remain unanswered.
+- Earlier SQL lessons 1–23 retain their previously recorded progress and skipped-practice distinctions.
 
 ## Lesson Index
 
@@ -34,7 +33,7 @@ Build practical SQL and database-engineering skills for Java backend development
 | 11 | [Joins](./11-Joins/README.md) | Basic concept and practice covered |
 | 12 | [Inner Join](./12-Inner-Join/README.md) | Covered; row-count correction recorded |
 | 13 | [Left Join](./13-Left-Join/README.md) | Complete — 2/2 |
-| 14 | [Right Join](./14-Right-Join/README.md) | Covered; learner corrected row count; FULL OUTER also covered |
+| 14 | [Right Join](./14-Right-Join/README.md) | Covered; FULL OUTER JOIN also covered |
 | 15 | [Self Join](./15-Self-Join/README.md) | Concept covered; practice skipped |
 | 16 | [Subqueries](./16-Subqueries/README.md) | Concept covered; practice skipped |
 | 17 | [CTEs](./17-CTEs/README.md) | Complete — 4/4 |
@@ -44,19 +43,19 @@ Build practical SQL and database-engineering skills for Java backend development
 | 21 | [HAVING](./21-HAVING/README.md) | Concept covered; practice skipped |
 | 22 | [Window Functions](./22-Window-Functions/README.md) | Concept covered; practice skipped |
 | 23 | [Transactions](./23-Transactions/README.md) | Concept covered; practice skipped |
-| 24 | [Normalization](./24-Normalization/README.md) | Normalization + 1NF introduced; 1NF practice pending |
-| 25 | [Denormalization](./25-Denormalization/README.md) | Not Started |
-| 26 | [Indexes](./26-Indexes/README.md) | Not Started |
-| 27 | [Composite Indexes](./27-Composite-Indexes/README.md) | Not Started |
-| 28 | [Query Execution Plans](./28-Query-Execution-Plans/README.md) | Not Started |
-| 29 | [Query Optimization](./29-Query-Optimization/README.md) | Not Started |
-| 30 | [ACID](./30-ACID/README.md) | Not Started |
-| 31 | [Isolation Levels](./31-Isolation-Levels/README.md) | Not Started |
-| 32 | [Deadlocks](./32-Deadlocks/README.md) | Not Started |
-| 33 | [Locks](./33-Locks/README.md) | Not Started |
-| 34 | [Optimistic vs Pessimistic Locking](./34-Optimistic-vs-Pessimistic-Locking/README.md) | Not Started |
+| 24 | [Normalization](./24-Normalization/README.md) | 1NF–BCNF concepts and source practice answers documented |
+| 25 | [Denormalization](./25-Denormalization/README.md) | Concept and source practice answers documented |
+| 26 | [Indexes](./26-Indexes/README.md) | Concept and source practice answers documented |
+| 27 | [Composite Indexes](./27-Composite-Indexes/README.md) | Concept and source practice answers documented |
+| 28 | [Query Execution Plans](./28-Query-Execution-Plans/README.md) | Concept and source practice answers documented |
+| 29 | [Query Optimization](./29-Query-Optimization/README.md) | Concept and source practice answers documented |
+| 30 | [ACID](./30-ACID/README.md) | Concept and source practice answers documented |
+| 31 | [Isolation Levels](./31-Isolation-Levels/README.md) | Concept and source practice answers documented |
+| 32 | [Deadlocks](./32-Deadlocks/README.md) | Concept and source practice answers documented |
+| 33 | [Locks](./33-Locks/README.md) | Concept and source practice answers documented |
+| 34 | [Optimistic vs Pessimistic Locking](./34-Optimistic-vs-Pessimistic-Locking/README.md) | Concept covered; practice pending |
 
-## SQL — Module 12
+## SQL — 23 Topics
 
 1. Database fundamentals
 2. Relational databases
@@ -79,11 +78,11 @@ Build practical SQL and database-engineering skills for Java backend development
 19. Window functions
 20. Transactions
 
-The PDF's conversational lesson numbering counts JOIN subtopics differently from the 34-topic roadmap. The roadmap numbering above is retained for stable links.
+The conversational lesson numbering in the supplied PDFs counts JOIN subtopics and the later normalization sequence differently from the stable 34-topic repository roadmap. Existing folder numbers and links are retained.
 
-## Database Engineering
+## Database Engineering — 11 Topics
 
-21. Normalization (1NF introduced; 2NF, 3NF and BCNF named for later study)
+21. Normalization (1NF, 2NF, 3NF, BCNF)
 22. Denormalization
 23. Indexes
 24. Composite indexes
@@ -101,7 +100,7 @@ The PDF's conversational lesson numbering counts JOIN subtopics differently from
 - Practical database examples.
 - SQL queries and hands-on exercises.
 - Interview questions and practice.
-- Attempt the questions before moving forward; when a question is skipped, preserve that status rather than recording a pass.
+- Preserve whether an exercise was answered, skipped, or left pending; explanation alone does not mean practice passed.
 
 ## Supporting Database Tools
 
@@ -110,6 +109,10 @@ The PDF's conversational lesson numbering counts JOIN subtopics differently from
 - Database migrations — understand versioning and applying schema changes.
 - Flyway / Liquibase — migration tools to study.
 
+## Current Next Task
+
+Answer the five practice questions in **Lesson 34 — Optimistic vs Pessimistic Locking**. The source PDF ends after presenting those questions without answers.
+
 ## Completion Rules
 
-A topic being explained is not the same as its practice being passed. Keep concept coverage, exercise status, and final completion evidence distinct. Lessons 25–34 are listed in the roadmap but are not taught in the updated 50-page PDF.
+A topic being explained is not the same as its practice being passed. Keep concept coverage, source-provided answer records, exercise status, and independent assessment distinct.
