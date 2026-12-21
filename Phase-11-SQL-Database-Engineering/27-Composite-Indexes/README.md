@@ -1,19 +1,61 @@
 # Lesson 27 — Composite Indexes
 
-<badge>Not Started</badge>
+**Status:** Concept and source practice covered  
+**PDF coverage:** Pages 15–18 (continuation PDF lesson 28)
 
-## Objective
-Study composite indexes as listed in the database-engineering syllabus.
+## 1. WHY — Why a Composite Index?
+Source table:
 
-## Source Scope
-This topic is listed in the supplied **PHASE 5 — SQL & Database Engineering** PDF. The supplied detailed transcript does not yet teach this topic; this page records the syllabus item without assuming unprovided details.
+| ID | Name | Department | City |
+|---:|---|---|---|
+| 1 | Aman | QA | Indore |
+| 2 | Rahul | IT | Bhopal |
+| 3 | Priya | QA | Indore |
+| 4 | Neha | HR | Pune |
 
-## Learning Checklist
-- [ ] Understand WHY this topic is needed.
-- [ ] Learn the concept using PostgreSQL.
-- [ ] Work through practical database examples.
-- [ ] Complete hands-on exercises.
-- [ ] Review interview questions and mistakes.
+A frequently used query filters by both department and city:
 
-## Status
-Not Started.
+```sql
+SELECT *
+FROM employees
+WHERE department = 'QA'
+  AND city = 'Indore';
+```
+
+We can create separate indexes, or one index over the combination of multiple columns.
+
+## 2. WHAT — Definition
+A **Composite Index** is an index created on more than one column.
+
+```sql
+CREATE INDEX idx_department_city
+ON employees(department, city);
+```
+
+The index column order is:
+1. department
+2. city
+
+## 3. HOW — Practical understanding
+This index is suitable for the combined filter:
+
+```sql
+SELECT *
+FROM employees
+WHERE department = 'QA'
+  AND city = 'Indore';
+```
+
+The PDF introduces the **Leftmost Prefix Rule**:
+- An index on `(department, city)` can generally help a query filtering by `department` alone.
+- It can generally help a query filtering by both `department` and `city`.
+- A query filtering only by `city` generally cannot use this index equally well.
+
+Column order matters. The leading column is important for how the composite index can be used.
+
+## 4. Practice answers (PDF page 18)
+The source records these answers:
+- For a query filtering by department and city, the composite index's first/leading column is department.
+- Yes, the `(department, city)` index can be useful for a department-only query because department is first.
+- Generally no, the same index is not equally useful for a city-only query; column order matters.
+
