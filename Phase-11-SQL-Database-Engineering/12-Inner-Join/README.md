@@ -1,19 +1,38 @@
-# Lesson 12 — Inner Join
+# INNER JOIN
 
-<badge>Not Started</badge>
+**Topic sequence:** SQL JOINs  
+**Status:** <badge color="success">Covered — row-count check corrected</badge>  
+**Source:** Updated Phase 5 PDF, pages 8–10.
 
-## Objective
-Study the Inner Join topic in the source syllabus and practise it with related tables.
+## Meaning
+INNER JOIN returns only rows for which the join condition matches in both tables.
 
-## Source Scope
-This topic is listed in the supplied **PHASE 5 — SQL & Database Engineering** PDF. The PDF's detailed teaching transcript does not yet cover this lesson, so no additional lesson content or completion evidence is assumed here.
+```sql
+SELECT *
+FROM employees
+INNER JOIN departments
+ON employees.department_id = departments.department_id;
+```
 
-## Learning Checklist
-- [ ] Understand WHY this topic is needed.
-- [ ] Learn the concept with PostgreSQL examples.
-- [ ] Write and run SQL queries.
-- [ ] Complete practice questions.
-- [ ] Review mistakes and interview questions.
+Using the source data:
 
-## Status
-Not Started.
+**Employees:** Aman (101), Rahul (102), Priya (101), Neha (105).  
+**Departments:** 101 = QA, 102 = Development, 103 = HR.
+
+Result:
+
+| Employee | Department |
+|---|---|
+| Aman | QA |
+| Rahul | Development |
+| Priya | QA |
+
+Neha is excluded because department 105 does not exist in Departments. HR is excluded because no employee matches department 103.
+
+## Row-count Practice
+The learner first answered 2 rows. Correction: **3 rows**, because Aman, Rahul, and Priya each match a department. On adding Neha with department_id 105 and no matching department, the learner correctly answered that the result remains **3 rows**.
+
+## Interview Rule
+**INNER JOIN = only matching records.**
+
+Question raised in the PDF: if all employees must appear even when no department matches, use LEFT JOIN. That is the next topic.
