@@ -1,19 +1,45 @@
-# Lesson 13 — Left Join
+# LEFT JOIN
 
-<badge>Not Started</badge>
+**Topic sequence:** SQL JOINs  
+**Status:** <badge color="success">Covered — 2/2 correct</badge>  
+**Source:** Updated Phase 5 PDF, pages 10–13.
 
-## Objective
-Study the Left Join topic in the source syllabus and practise it with related tables.
+## WHY LEFT JOIN?
+Sometimes every row from the main (left) table must appear, even when there is no matching row in the right table. In the source example, Neha has department_id 105, which does not exist in Departments. We still need Neha in the result.
 
-## Source Scope
-This topic is listed in the supplied **PHASE 5 — SQL & Database Engineering** PDF. The PDF's detailed teaching transcript does not yet cover this lesson, so no additional lesson content or completion evidence is assumed here.
+## Query
+```sql
+SELECT *
+FROM employees
+LEFT JOIN departments
+ON employees.department_id = departments.department_id;
+```
 
-## Learning Checklist
-- [ ] Understand WHY this topic is needed.
-- [ ] Learn the concept with PostgreSQL examples.
-- [ ] Write and run SQL queries.
-- [ ] Complete practice questions.
-- [ ] Review mistakes and interview questions.
+## Result
 
-## Status
-Not Started.
+| Employee | Department |
+|---|---|
+| Aman | QA |
+| Rahul | Development |
+| Priya | QA |
+| Neha | NULL |
+
+- All rows from the left table (Employees) are preserved.
+- Matching department information is added where available.
+- If no right-side match exists, right-side columns contain NULL.
+
+## INNER JOIN vs LEFT JOIN
+
+| INNER JOIN | LEFT JOIN |
+|---|---|
+| Only matching records | Every left-table record |
+| Unmatched rows from either side excluded | Unmatched left rows included; right-side values NULL |
+
+## Learner Check
+1. Will Neha appear? — Yes.
+2. What is Neha's department name? — NULL, because department_id 105 has no matching row.
+
+Both answers and the explanation were accepted: **2/2**.
+
+## Remember
+LEFT JOIN preserves the left table. The table written immediately after FROM is the left side in this example.
