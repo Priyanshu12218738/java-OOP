@@ -1,89 +1,202 @@
-# Normalization and First Normal Form (1NF)
+# Lesson 24 — Normalization (1NF, 2NF, 3NF & BCNF)
 
-**Status:** <badge color="warning">Normalization introduced; 1NF practice pending</badge>  
-**Source:** Updated Phase 5 PDF, pages 45–50.
+**Status:** Concept and source practice covered (1NF–BCNF)  
+**PDF coverage:** Pages 1–9 (continuation PDF lessons 22–25)
 
 ## 1. WHY Normalization?
-The PDF starts with a Student table where course and instructor details repeat:
+Normalization organizes related data into tables to reduce unnecessary duplication and prevent anomalies. The examples in this lesson show repeated values and dependencies that should be stored in appropriate tables.
 
-| Student ID | Student Name | Course | Instructor |
-|---:|---|---|---|
-| 1 | Aman | Java | Rahul |
-| 2 | Priya | Java | Rahul |
-| 3 | Neha | Python | Amit |
-| 4 | Raj | Java | Rahul |
+Common problems:
+- **Redundancy:** the same fact is stored repeatedly.
+- **Update anomaly:** the same fact must be changed in several rows.
+- **Insertion/deletion anomalies:** storing or removing one fact unintentionally affects another.
 
-Java and instructor Rahul appear repeatedly. If Rahul's name changes, multiple records must be updated; missing one can create inconsistent data. Normalization helps organize related data and reduce unnecessary duplication.
+## 2. First Normal Form (1NF)
 
-## 2. What is Normalization?
-Normalization is the process of organizing database tables to reduce data redundancy and improve data integrity.
+**Rule:** every cell contains one atomic (single) value; do not store multiple values in one cell.
 
-## 3. Problems Normalization Helps Solve
+Example that violates 1NF:
 
-1. **Data Redundancy:** Same information is stored unnecessarily multiple times. Example: Rahul's instructor name repeated in every Java student's record.
-2. **Update Anomaly:** The same information must be changed in multiple places; missing one update can leave inconsistent data.
-3. **Insertion Anomaly:** Some information cannot be inserted independently because another piece of information is required.
-4. **Deletion Anomaly:** Deleting one record accidentally removes other important information.
-
-## 4. Normalization Stages Introduced
-
-| Normal Form | Main rule from the PDF |
-|---|---|
-| 1NF | Atomic values; no repeating groups |
-| 2NF | 1NF + no partial dependency |
-| 3NF | 2NF + no transitive dependency |
-| BCNF | Every determinant must be a candidate key |
-
-The PDF says these stages will be studied individually. Only 1NF begins in the current document.
-
-## 5. Lesson 21 — Normalization Practice Answers
-The learner requested answers and then to continue. The source supplied:
-- Main purpose: organize database tables, reduce redundancy, improve integrity.
-- Data redundancy: same information unnecessarily stored multiple times.
-- Repeated instructor name in 100 student records: data redundancy.
-- Update anomaly: repeated values must be updated in multiple records; missing an update creates inconsistency.
-- Four stages listed: 1NF, 2NF, 3NF, BCNF.
-
-## 6. Lesson 22 — First Normal Form (1NF)
-
-### WHY 1NF?
-The source shows a table where multiple subjects are stored in one cell:
-
-| Student ID | Name | Subjects |
+| ID | Name | Skills |
 |---:|---|---|
 | 1 | Aman | Java, SQL |
-| 2 | Rahul | Python, C++ |
-| 3 | Priya | Java, Python |
+| 2 | Rahul | Python |
 
-This makes individual subjects harder to search, filter, and manage.
+Aman's Skills cell contains multiple values. Individual skills become harder to search, update and manage.
 
-### What is 1NF?
-First Normal Form's main rule: **every column should contain atomic (single) values**. One cell should contain one value.
+1NF version:
 
-### Convert the example to 1NF
-
-| Student ID | Name | Subject |
+| ID | Name | Skill |
 |---:|---|---|
 | 1 | Aman | Java |
 | 1 | Aman | SQL |
 | 2 | Rahul | Python |
-| 2 | Rahul | C++ |
 
-Important rules introduced:
-- Each cell contains a single value.
-- No multiple values in one cell.
-- No repeating groups of columns.
-- Each row should be identifiable.
+### 1NF practice answers (PDF page 1)
+1. Full form: First Normal Form.
+2. Main rule: each cell must contain one atomic value.
+3. The table with Aman → `Java, SQL` in one Skills cell does not follow 1NF.
+4. Multiple values in one cell make individual skills difficult to search, update and manage.
+5. Split the values into separate rows, one skill per row.
 
-## 7. 1NF Practice — Pending
-The PDF asks:
-1. What is the full form of 1NF?
-2. What is its main rule?
-3. Does a table with `Skills = 'Java, SQL'` in one cell follow 1NF?
-4. What is the problem when one cell stores Java, SQL, Python?
-5. What change converts that table to 1NF?
+## 3. Second Normal Form (2NF)
 
-The document ends before the learner answers these questions. Keep this lesson in progress; do not mark 1NF or the broader Normalization topic complete.
+### WHY — Partial Dependency
+Example:
 
-## Scope Note
-The updated PDF ends at 1NF practice. It does not yet provide the detailed lessons for 2NF, 3NF, BCNF, Denormalization, Indexes, or the remaining database-engineering syllabus topics.
+| Student_ID | Course_ID | Student_Name | Course_Name |
+|---:|---:|---|---|
+| 1 | 101 | Aman | Java |
+| 1 | 102 | Aman | SQL |
+| 2 | 101 | Rahul | Java |
+
+Composite primary key: `(Student_ID, Course_ID)`.
+
+- `Student_Name` depends only on `Student_ID`.
+- `Course_Name` depends only on `Course_ID`.
+- These non-key attributes do not depend on the complete composite key.
+
+This is **Partial Dependency**.
+
+### WHAT — 2NF rules
+1. The table must already be in 1NF.
+2. Every non-key column must depend on the whole candidate key.
+3. Partial dependency must not exist.
+
+### HOW — Decomposition
+**Students**
+
+| Student_ID | Student_Name |
+|---:|---|
+| 1 | Aman |
+| 2 | Rahul |
+
+**Courses**
+
+| Course_ID | Course_Name |
+|---:|---|
+| 101 | Java |
+| 102 | SQL |
+
+**Enrollments**
+
+| Student_ID | Course_ID |
+|---:|---:|
+| 1 | 101 |
+| 1 | 102 |
+| 2 | 101 |
+
+Now Student_Name depends on Student_ID, Course_Name depends on Course_ID, and enrollment depends on the Student_ID + Course_ID combination.
+
+### 2NF practice answers (PDF pages 3–4)
+1. Second Normal Form.
+2. The table must first be in 1NF.
+3. Partial dependency means a non-key column depends on only part of a composite primary key, not the whole key.
+4. Yes. Student_Name depends only on Student_ID while the composite key is (Student_ID, Course_ID).
+5. Remove partial dependency and reduce redundancy.
+
+## 4. Third Normal Form (3NF)
+
+### WHY — Transitive Dependency
+Example:
+
+| Employee_ID | Employee_Name | Department_ID | Department_Name |
+|---:|---|---:|---|
+| 1 | Aman | 101 | QA |
+| 2 | Rahul | 102 | Development |
+| 3 | Priya | 101 | QA |
+
+Dependencies:
+- Employee_ID → Employee_Name
+- Employee_ID → Department_ID
+- Department_ID → Department_Name
+
+Department_Name depends on Employee_ID indirectly through Department_ID. This is a **Transitive Dependency**.
+
+### WHAT — 3NF rules
+1. The table must already be in 2NF.
+2. Non-key attributes should not depend on another non-key attribute.
+3. Transitive dependency must be removed.
+
+Rule quoted in the PDF: “Non-key column should depend on the key, the whole key, and nothing but the key.”
+
+### HOW — Decomposition
+**Employees**
+
+| Employee_ID | Employee_Name | Department_ID |
+|---:|---|---:|
+| 1 | Aman | 101 |
+| 2 | Rahul | 102 |
+| 3 | Priya | 101 |
+
+**Departments**
+
+| Department_ID | Department_Name |
+|---:|---|
+| 101 | QA |
+| 102 | Development |
+
+### 3NF practice answers (PDF page 6)
+1. Third Normal Form.
+2. The table must first be in 2NF.
+3. A non-key attribute depends on another non-key attribute instead of directly depending on the key.
+4. Yes. Department_Name indirectly depends on Employee_ID through Department_ID.
+5. Remove transitive dependency and reduce redundancy.
+
+## 5. Boyce-Codd Normal Form (BCNF)
+
+### WHY
+Even after 3NF, some special designs can retain redundancy. BCNF is introduced as a stricter version of 3NF.
+
+### WHAT
+For every functional dependency `X → Y`, **X must be a super key**. The determinant must be able to uniquely identify a row.
+
+### HOW — Source example
+Assumptions:
+- One instructor teaches only one course.
+- One student-course combination has one instructor.
+
+| Student | Course | Instructor |
+|---|---|---|
+| Aman | Java | Rahul |
+| Priya | Java | Rahul |
+| Aman | SQL | Neha |
+
+Functional dependencies:
+- (Student, Course) → Instructor
+- Instructor → Course
+
+Rahul can teach Java to multiple students, so Instructor does not uniquely identify a row. Instructor is not a super key; therefore Instructor → Course violates BCNF.
+
+Decompose into:
+
+**Instructor_Course**
+
+| Instructor | Course |
+|---|---|
+| Rahul | Java |
+| Neha | SQL |
+
+**Student_Instructor**
+
+| Student | Instructor |
+|---|---|
+| Aman | Rahul |
+| Priya | Rahul |
+| Aman | Neha |
+
+### BCNF practice answers (PDF page 9)
+1. Boyce-Codd Normal Form.
+2. BCNF is stricter than 3NF.
+3. Every determinant must be a super key.
+4. Yes. If Instructor → Course and Instructor is not a super key, BCNF is violated.
+5. Handle dependencies whose determinant is not a super key, reducing additional redundancy and anomalies.
+
+## Progress
+- [x] 1NF explained and five practice answers recorded.
+- [x] 2NF explained and five practice answers recorded.
+- [x] 3NF explained and five practice answers recorded.
+- [x] BCNF explained and five practice answers recorded.
+
+The source's practice answers are recorded here. This status reflects the PDF's supplied answer-and-next transcript; it is not an independent new assessment.
+
