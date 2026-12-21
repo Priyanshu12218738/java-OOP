@@ -53,9 +53,18 @@ The PDF introduces the **Leftmost Prefix Rule**:
 
 Column order matters. The leading column is important for how the composite index can be used.
 
-## 4. Practice answers (PDF page 18)
-The source records these answers:
-- For a query filtering by department and city, the composite index's first/leading column is department.
-- Yes, the `(department, city)` index can be useful for a department-only query because department is first.
-- Generally no, the same index is not equally useful for a city-only query; column order matters.
+## 4. Single-column vs Composite Index
+
+| Single-column index | Composite index |
+|---|---|
+| Created on one column | Created on multiple columns |
+| Example: `name` | Example: `(department, city)` |
+| Useful for a single-column search | Useful for suitable multi-column filtering |
+
+## 5. Practice answers (PDF pages 17–18)
+1. A Composite Index is one index created on multiple columns.
+2. It can contain more than one column.
+3. In `CREATE INDEX idx_dept_city ON employees(department, city);`, the first column is `department`.
+4. Yes. The `(department, city)` index can be useful for a department-only query because department is the leading column.
+5. Generally no. It is not equally useful for a city-only query; composite index column order matters.
 
