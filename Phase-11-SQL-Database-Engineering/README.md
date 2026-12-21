@@ -55,7 +55,7 @@ Build practical SQL and database-engineering skills for Java backend development
 | 33 | [Locks](./33-Locks/README.md) | Concept and source practice answers documented |
 | 34 | [Optimistic vs Pessimistic Locking](./34-Optimistic-vs-Pessimistic-Locking/README.md) | Concept covered; practice pending |
 
-## SQL — 23 Topics
+## SQL — 23 Roadmap Topics
 
 1. Database fundamentals
 2. Relational databases
@@ -67,16 +67,19 @@ Build practical SQL and database-engineering skills for Java backend development
 8. DDL
 9. DML
 10. DQL
-11. Joins (INNER, LEFT, RIGHT, FULL OUTER)
-12. SELF JOIN
-13. Subqueries
-14. CTEs
-15. Views
-16. Aggregate functions
-17. GROUP BY
-18. HAVING
-19. Window functions
-20. Transactions
+11. JOIN foundations
+12. INNER JOIN
+13. LEFT JOIN
+14. RIGHT JOIN (FULL OUTER JOIN also covered here)
+15. SELF JOIN
+16. Subqueries
+17. CTEs
+18. Views
+19. Aggregate functions
+20. GROUP BY
+21. HAVING
+22. Window functions
+23. Transactions
 
 The conversational lesson numbering in the supplied PDFs counts JOIN subtopics and the later normalization sequence differently from the stable 34-topic repository roadmap. Existing folder numbers and links are retained.
 
